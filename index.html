@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="light" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Sanctuary - Digital Diary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            "colors": {
+                "surface-variant": "#eae8e2",
+                "primary": "#905260",
+                "on-error": "#ffffff",
+                "inverse-surface": "#0e0e0c",
+                "on-primary-container": "#662f3d",
+                "secondary-fixed-dim": "#b1dece",
+                "secondary": "#436c5f",
+                "surface": "#fffcf7",
+                "primary-container": "#ffb1c1",
+                "error-dim": "#9f0519",
+                "tertiary-fixed-dim": "#efe495",
+                "surface-dim": "#e5e2dc",
+                "surface-container-low": "#fcf9f4",
+                "background": "#fffcf7",
+                "primary-fixed": "#ffb1c1",
+                "primary-fixed-dim": "#f0a4b4",
+                "surface-container": "#f6f3ee",
+                "on-primary": "#ffffff",
+                "on-background": "#383835",
+                "surface-container-high": "#f0eee8",
+                "on-surface-variant": "#656461",
+                "outline-variant": "#bbb9b4",
+                "secondary-container": "#bfecdc",
+                "on-secondary": "#ffffff",
+                "on-surface": "#383835",
+                "outline": "#82807c",
+                "tertiary-container": "#fef3a2"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Be Vietnam Pro"]
+            }
+        }
+    }
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.paper-lines { background-image: linear-gradient(#e5e2dc 1px, transparent 1px); background-size: 100% 2.5rem; }
+.notebook-spine { background: linear-gradient(90deg, #7a4552 0%, #905260 20%, #7a4552 40%, #905260 100%); }
+body { min-height: max(884px, 100dvh); }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#FFC0CB]/20 backdrop-blur-xl shadow-[0_10px_30px_rgba(144,82,96,0.05)] rounded-b-[2rem]">
+    <div class="flex items-center gap-4">
+        <button class="p-2 text-pink-600 hover:bg-white/40 transition-colors active:scale-95 duration-300 ease-out rounded-full"><span class="material-symbols-outlined">menu</span></button>
+        <h1 class="text-2xl font-black text-pink-700 font-headline tracking-tight">My Sanctuary</h1>
+    </div>
+    <button class="p-2 text-pink-600 hover:bg-white/40 transition-colors active:scale-95 duration-300 ease-out rounded-full"><span class="material-symbols-outlined">auto_stories</span></button>
+</header>
+
+<main class="pt-24 pb-32 px-6 max-w-4xl mx-auto min-h-screen">
+    
+    <!-- Screen 1: The Book Cover -->
+    <section id="screen-cover" class="mb-20">
+        <div class="relative group cursor-pointer perspective-1000">
+            <div class="relative bg-primary rounded-r-[3rem] rounded-l-lg shadow-2xl overflow-hidden aspect-[3/4] md:aspect-[4/5] flex flex-col items-center justify-center border-l-[12px] border-primary-dim p-8 transition-transform duration-500 hover:rotate-y-12">
+                <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+                <div class="z-10 mb-8 transform group-hover:scale-110 transition-transform duration-500">
+                    <img class="w-48 h-48 object-cover rounded-full border-8 border-white/20 shadow-inner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO3ax6flwCVfcglmGssPDpXlJsjyHm6PIlj6B92ZA7FhcEIAGG_yUEfa09l8GVUNymExFuupbSLq3w1K5v8-R5Cb5eReyU1jXNAqxJIUJNDWxuuH171EHDdUhxW9KeIcYWCJ9lJttGu-EbS7X5fwDlYMu3yXnXNFxVkcYYwZdTszLfYohFEx_H7NbzwB81SwvoPGpmba58iKyCp4Aowu64VgPgMZ6fEjIrxxQz03f51fP-vvsiNc9oiMRxQ7UzYVQqrW30K3bLHQ"/>
+                </div>
+                <div class="z-10 text-center space-y-2">
+                    <h2 class="text-5xl font-black text-white font-headline tracking-tighter drop-shadow-md">Journal</h2>
+                    <p class="text-primary-container font-medium italic opacity-90">Keeper of daily whispers & dreams</p>
+                </div>
+                <div class="z-10 mt-12">
+                    <button id="open-btn" class="bg-surface-container-lowest text-primary px-10 py-4 rounded-full font-bold text-lg shadow-lg flex items-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">Open<span class="material-symbols-outlined">arrow_forward</span></button>
+                </div>
+                <div class="absolute top-0 right-12 w-8 h-24 bg-tertiary-container rounded-b-full shadow-md flex flex-col items-center pt-4">
+                    <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+            </div>
+            <div class="absolute left-0 top-4 bottom-4 w-1 notebook-spine opacity-50"></div>
+        </div>
+    </section>
+
+    <!-- Screen 2: Create Note -->
+    <section id="screen-note" class="space-y-8 hidden opacity-0 transition-opacity duration-500">
+        <div class="bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden border border-outline-variant/10">
+            <div class="p-8 border-b-2 border-primary-container/30 bg-[#fff9fa] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="space-y-1 w-full flex-1">
+                    <div class="flex items-center gap-2 text-primary font-bold text-sm bg-primary-container/30 px-3 py-1 rounded-full w-fit mb-2">
+                        <span class="material-symbols-outlined text-sm">schedule</span><span id="current-date"></span>
+                    </div>
+                    <input id="note-title" class="w-full bg-transparent border-none focus:ring-0 text-4xl font-black font-headline text-on-surface placeholder:text-outline-variant p-0 outline-none" placeholder="タイトルを入力..." type="text"/>
+                </div>
+            </div>
+            
+            <div class="p-8 paper-lines relative min-h-[400px] flex flex-col">
+                <div class="absolute left-20 top-0 bottom-0 w-[2px] bg-red-200/50 hidden md:block"></div>
+                <textarea id="note-content" maxlength="2000" class="flex-1 w-full bg-transparent border-none focus:border-none focus:outline-none focus:ring-0 text-lg leading-[2.5rem] font-body text-on-surface-variant placeholder:text-outline-variant p-0 md:ml-16 md:w-[calc(100%-4rem)] min-h-[350px] resize-none outline-none" placeholder="内容を入力（最大2000文字）..."></textarea>
+                <div class="text-right text-sm text-outline-variant mt-2 font-mono"><span id="char-count">0</span> / 2000</div>
+            </div>
+
+            <!-- ハッシュタグ -->
+            <div class="p-8 bg-surface-container-high/50 flex flex-col gap-4 border-t border-outline-variant/20">
+                <p class="text-sm font-bold text-on-surface-variant">ハッシュタグ追加 (最大10個)</p>
+                <div class="flex flex-wrap gap-3 items-center" id="tags-container">
+                    <!-- Javascriptでタグが追加される -->
+                </div>
+                <div class="flex items-center gap-2 mt-2">
+                    <span class="material-symbols-outlined text-outline">sell</span>
+                    <input type="text" id="tag-input" placeholder="タグを入力してEnter..." class="bg-transparent border-b border-outline-variant focus:border-primary focus:ring-0 text-sm p-1 outline-none w-64"/>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex justify-end gap-4 pb-12">
+            <button id="discard-btn" class="px-8 py-4 rounded-full font-bold text-primary hover:bg-primary-container/20 transition-colors">キャンセル</button>
+            <button id="save-btn" class="bg-primary text-on-primary px-10 py-4 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95 flex items-center gap-2">
+                <span class="material-symbols-outlined">save</span> Docsとして保存
+            </button>
+        </div>
+    </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString('ja-JP', dateOptions);
+
+    const coverScreen = document.getElementById('screen-cover');
+    const noteScreen = document.getElementById('screen-note');
+    const openBtn = document.getElementById('open-btn');
+    const discardBtn = document.getElementById('discard-btn');
+    const saveBtn = document.getElementById('save-btn');
+    
+    const titleInput = document.getElementById('note-title');
+    const contentInput = document.getElementById('note-content');
+    const charCount = document.getElementById('char-count');
+    
+    const tagInput = document.getElementById('tag-input');
+    const tagsContainer = document.getElementById('tags-container');
+    let tags = [];
+
+    openBtn.addEventListener('click', () => {
+        coverScreen.classList.add('hidden');
+        noteScreen.classList.remove('hidden');
+        setTimeout(() => noteScreen.classList.remove('opacity-0'), 50);
+    });
+
+    discardBtn.addEventListener('click', () => {
+        if(confirm('入力内容を破棄して表紙に戻りますか？')) {
+            resetForm();
+            noteScreen.classList.add('opacity-0');
+            setTimeout(() => {
+                noteScreen.classList.add('hidden');
+                coverScreen.classList.remove('hidden');
+            }, 500);
+        }
+    });
+
+    contentInput.addEventListener('input', (e) => {
+        charCount.textContent = e.target.value.length;
+    });
+
+    tagInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const tagText = tagInput.value.trim();
+            if (tagText) {
+                if (tags.length >= 10) {
+                    alert('ハッシュタグは最大10個までです。');
+                    return;
+                }
+                const formattedTag = tagText.startsWith('#') ? tagText : '#' + tagText;
+                if (!tags.includes(formattedTag)) {
+                    tags.push(formattedTag);
+                    renderTags();
+                    tagInput.value = '';
+                }
+            }
+        }
+    });
+
+    function renderTags() {
+        tagsContainer.innerHTML = '';
+        tags.forEach((tag, index) => {
+            const tagEl = document.createElement('div');
+            const rotation = index % 2 === 0 ? 'rotate-1' : '-rotate-1';
+            const colorClass = index % 2 === 0 ? 'bg-primary-container text-on-primary-container' : 'bg-tertiary-container text-on-tertiary-container';
+            
+            tagEl.className = `flex items-center gap-2 ${colorClass} px-3 py-1.5 rounded-lg ${rotation} shadow-sm font-medium text-sm`;
+            tagEl.innerHTML = `
+                <span>${tag}</span>
+                <button onclick="removeTag(${index})" class="hover:text-red-700 ml-1 rounded-full p-0.5 active:scale-90 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px]">close</span>
+                </button>
+            `;
+            tagsContainer.appendChild(tagEl);
+        });
+    }
+
+    window.removeTag = function(index) {
+        tags.splice(index, 1);
+        renderTags();
+    }
+
+    function resetForm() {
+        titleInput.value = '';
+        contentInput.value = '';
+        charCount.textContent = '0';
+        tags = [];
+        tagInput.value = '';
+        renderTags();
+    }
+
+    saveBtn.addEventListener('click', () => {
+        const title = titleInput.value.trim();
+        const content = contentInput.value.trim();
+        
+        if (!title) {
+            alert('タイトルを入力してください。');
+            titleInput.focus();
+            return;
+        }
+        if (!content) {
+            alert('内容を入力してください。');
+            contentInput.focus();
+            return;
+        }
+        
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> 保存中...';
+        saveBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+        const noteData = {
+            title: title,
+            content: content,
+            tags: tags
+        };
+
+        if (typeof google !== 'undefined' && google.script) {
+            google.script.run
+                .withSuccessHandler((result) => {
+                    alert('Googleドキュメントとして保存しました！\nURL: ' + result.url);
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<span class="material-symbols-outlined">save</span> Docsとして保存';
+                    saveBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    resetForm();
+                    
+                    noteScreen.classList.add('opacity-0');
+                    setTimeout(() => {
+                        noteScreen.classList.add('hidden');
+                        coverScreen.classList.remove('hidden');
+                    }, 500);
+                })
+                .withFailureHandler((error) => {
+                    alert('エラーが発生しました: ' + error.message);
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<span class="material-symbols-outlined">save</span> Docsとして保存';
+                    saveBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                })
+                .saveNoteToDrive(noteData);
+        } else {
+            console.log('Mock Save:', noteData);
+            setTimeout(() => {
+                alert('【モック保存完了】\nタイトル: ' + title + '\n内容: ' + content.slice(0, 20) + '...\n\n※Google Apps Scriptで実行すると実際にGoogle Driveへ保存されます。');
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = '<span class="material-symbols-outlined">save</span> Docsとして保存';
+                saveBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }, 1000);
+        }
+    });
+});
+</script>
+</body>
+</html>
